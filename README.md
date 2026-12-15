@@ -12,3 +12,18 @@ The project brief form works entirely in the browser: visitors can copy or downl
 Run locally: `npx serve .` and open http://localhost:3000.
 
 Fonts: DM Sans, DM Mono and Manrope, SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
+
+## Project brief form
+
+The "Build a project brief" dialog posts the brief to `/api/brief` (a Vercel function in `api/brief.js`), which emails it to the team through [Resend](https://resend.com). The visitor's email is set as reply-to.
+
+Set these environment variables in the Vercel project (Settings → Environment Variables), for Production and Preview:
+
+| Name | Value |
+| --- | --- |
+| `RESEND_API_KEY` | API key from the Resend dashboard |
+| `BRIEF_TO_EMAIL` | Address that receives briefs. While no domain is verified in Resend, this must be the Resend account's own email. |
+
+Without them the form still builds, copies and downloads the brief, and shows an error if the visitor presses Send.
+
+After `index.html` was generated from the original single-file export, edit `index.html` and `assets/app.js` directly. Bump the `?v=` on the `app.js` script tag when the script changes.

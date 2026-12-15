@@ -163,16 +163,38 @@ function editBrief() {
   showBriefStep(false);
 }
 
+const email = $('#email'), emailError = $('#email-error'), sendBtn = $('#send-brief'), sendStatus = $('#send-status');
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function clearEmailError() {
+  email.removeAttribute('aria-invalid');
+  emailError.textContent = '';
+}
+function resetSend() {
+  sendBtn.disabled = false;
+  sendBtn.textContent = 'Send to Traceloft';
+  sendStatus.textContent = '';
+  sendStatus.className = '';
+}
+
 function createBrief() {
+  const em = email.value.trim();
+  if (!emailOk(em)) {
+    email.setAttribute('aria-invalid', 'true');
+    emailError.textContent = em ? 'Enter a valid email address, like you@company.com.' : 'Add your email so we can reply to your brief.';
+  } else clearEmailError();
   if (!task.value.trim()) {
     task.setAttribute('aria-invalid', 'true');
     taskError.textContent = 'Describe the task in a few words to create your brief.';
-    task.focus();
-    task.scrollIntoView({block:'center', behavior:'instant'});
+  } else clearTaskError();
+  const bad = !emailOk(em) ? email : !task.value.trim() ? task : null;
+  if (bad) {
+    bad.focus();
+    bad.scrollIntoView({block:'center', behavior:'instant'});
     return;
   }
-  clearTaskError();
-  preview.textContent=['Traceloft / Project brief',$('#interest').value,'','Current task',$('#task').value.trim(),'','Tools and data sources',$('#systems').value.trim()||'To be discussed','','Success criteria',$('#metric').value.trim()||'To be agreed during discovery','','For the first conversation','Bring a redacted example, an exception and the name of the person who approves the result.'].join('\n');
+  resetSend();
+  const name = $('#name').value.trim();
+  preview.textContent=['Traceloft / Project brief',$('#interest').value,'','Contact',(name ? name + ' · ' : '') + em,'','Current task',$('#task').value.trim(),'','Tools and data sources',$('#systems').value.trim()||'To be discussed','','Success criteria',$('#metric').value.trim()||'To be agreed during discovery','','For the first conversation','Bring a redacted example, an exception and the name of the person who approves the result.'].join('\n');
   const download = $('#download');
   // Keep the download inside the modal and directly tied to the user's tap.
   if (download.hasAttribute('href')) URL.revokeObjectURL(download.href);
@@ -181,6 +203,30 @@ function createBrief() {
 }
 
 task.addEventListener('input', () => { if (task.value.trim()) clearTaskError(); });
+email.addEventListener('input', () => { if (emailOk(email.value.trim())) clearEmailError(); });
+sendBtn.addEventListener('click', async () => {
+  if (sendBtn.disabled) return;
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending…';
+  sendStatus.className = '';
+  sendStatus.textContent = '';
+  const body = {
+    name: $('#name').value.trim(), email: email.value.trim(), interest: $('#interest').value,
+    task: task.value.trim(), systems: $('#systems').value.trim(), metric: $('#metric').value.trim(),
+    website: $('#website').value
+  };
+  try {
+    const r = await fetch('/api/brief', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    if (!r.ok) throw new Error(String(r.status));
+    sendBtn.textContent = 'Brief sent';
+    sendStatus.textContent = 'Thank you. Your brief is with the Traceloft team, and we will reply to ' + body.email + '.';
+  } catch {
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'Send to Traceloft';
+    sendStatus.className = 'err';
+    sendStatus.textContent = 'We could not send your brief just now. Please try again in a moment, or download it and keep a copy.';
+  }
+});
 $('#edit').addEventListener('click', editBrief);
 $('#create-brief').addEventListener('click', createBrief);
 form.addEventListener('submit', e => {

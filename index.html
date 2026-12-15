@@ -175,6 +175,14 @@ footer .wrap{gap:1rem;flex-wrap:wrap;justify-content:space-between}footer span{o
 #main:focus{outline:none}
 #brief .required{color:var(--dim);font-size:.88rem}
 #task-error:not(:empty){color:#a12c10;margin-top:.5rem;font-size:.95rem}
+#email-error:not(:empty){color:#a12c10;margin-top:.5rem;font-size:.95rem}
+#brief .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#send-status:not(:empty){margin-top:1rem;font-size:.95rem}
+#send-status.err{color:#a12c10}
+#ready #send-brief,#ready #download{grid-column:1/-1}
+#ready #download{border:1px solid var(--line)}
+#ready #download:hover{background:var(--paper)}
+#send-brief[disabled]{opacity:.65;cursor:default}
 #task[aria-invalid=true]{outline:2px solid #bb3c17;outline-offset:-1px}
 #ready .actions{gap:1.3rem;margin-top:1.2rem}
 #ready .text-button{min-height:44px}
@@ -266,17 +274,22 @@ footer .wrap{gap:1rem;flex-wrap:wrap;justify-content:space-between}footer span{o
 <div class="label">Start a project</div><h2 id="brief-title" tabindex="-1">Your project brief</h2>
 <form id="brief-form" novalidate>
 <label>Area of interest<select id="interest"><option>AI agents</option><option>Intelligent search</option><option>Workflow automation</option><option selected>Help me decide</option></select></label>
+<label>Your name <em>Optional</em><input id="name" maxlength="120" autocomplete="name"></label>
+<label for="email">Work email <span class="required">(required)</span></label>
+<input type="email" required id="email" aria-describedby="email-error" maxlength="200" autocomplete="email" placeholder="you@company.com">
+<div role="alert" id="email-error"></div>
 <label for="task">What task would you like to improve? <span class="required">(required)</span></label>
 <textarea required id="task" aria-describedby="task-error" rows="3" maxlength="1500" placeholder="Our support team checks three systems for every return."></textarea>
 <div role="alert" id="task-error"></div>
 <label>Tools and data sources <em>Optional</em><input id="systems" maxlength="300" placeholder="Shopify, Zendesk, internal policies"></label>
 <label>How would you measure success? <em>Optional</em><input id="metric" maxlength="300" placeholder="Time per ticket, accuracy, fewer manual steps"></label>
-<p class="note">Your brief stays in this tab. You can copy or download it. Nothing will be sent.</p>
+<label class="hp" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
+<p class="note">Review your brief on the next step, then send it to the Traceloft team. You can also copy or download it.</p>
 <button type="button" id="create-brief" class="pill primary">Create brief</button>
 </form>
-<div id="ready" hidden><pre tabindex="0" aria-label="Completed project brief"></pre><div class="actions"><a class="pill primary" id="download" download="Traceloft-brief.txt">Download .txt</a><button class="text-button" id="copy-brief">Copy brief</button><button class="text-button" id="edit">Edit</button></div><p role="status" id="copied"></p></div>
+<div id="ready" hidden><pre tabindex="0" aria-label="Completed project brief"></pre><div class="actions"><button type="button" class="pill primary" id="send-brief">Send to Traceloft</button><a class="pill" id="download" download="Traceloft-brief.txt">Download .txt</a><button class="text-button" id="copy-brief">Copy brief</button><button class="text-button" id="edit">Edit</button></div><p role="status" id="send-status"></p><p role="status" id="copied"></p></div>
 </dialog>
-<script src="/assets/app.js?v=4" defer></script>
+<script src="/assets/app.js?v=5" defer></script>
 <!-- Bundled fonts: DM Sans, DM Mono, Manrope. SIL Open Font License 1.1, see /assets/fonts/OFL.txt -->
 
 </body></html>
