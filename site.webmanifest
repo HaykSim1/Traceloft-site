@@ -1,0 +1,13 @@
+{
+  "name": "Traceloft — Custom AI engineering",
+  "short_name": "Traceloft",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#080f18",
+  "theme_color": "#080f18",
+  "icons": [
+    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

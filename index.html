@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f18">
+<title>Traceloft — Custom AI engineering</title>
+<meta name="description" content="Traceloft builds custom AI agents, search and workflow automation for your existing business systems. Try three interactive examples and scope your project.">
+<meta property="og:title" content="Traceloft — Custom AI engineering">
+<meta property="og:description" content="Explore how AI agents, search and automation could work with your data and software.">
+<link rel="canonical" href="https://traceloft.vercel.app/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Traceloft">
+<meta property="og:url" content="https://traceloft.vercel.app/">
+<meta property="og:image" content="https://traceloft.vercel.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Traceloft — AI built around your business.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Traceloft — Custom AI engineering">
+<meta name="twitter:description" content="Explore how AI agents, search and automation could work with your data and software.">
+<meta name="twitter:image" content="https://traceloft.vercel.app/assets/og-image.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/valley.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="/assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Traceloft", "url": "https://traceloft.vercel.app/", "logo": "https://traceloft.vercel.app/assets/icon-512.png", "description": "AI engineering studio building custom AI agents, intelligent search and workflow automation."}</script>
+<style>
+@font-face{font-display:swap;font-family:DM;src:url("/assets/fonts/dm-sans-400.woff2") format("woff2")}@font-face{font-display:swap;font-family:DM;src:url("/assets/fonts/dm-sans-700.woff2") format("woff2");font-weight:700}@font-face{font-display:swap;font-family:Manrope;src:url("/assets/fonts/manrope-400.woff2") format("woff2")}@font-face{font-display:swap;font-family:Mono;src:url("/assets/fonts/dm-mono-400.woff2") format("woff2")}
+:root{--night:#080f18;--ink:#101822;--orange:#ff6527;--dim:#506071;--line:#d8dfe5;--paper:#f5f7f9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body,h1,h2,h3,p,ul,pre{margin:0}
+body{font:1rem/1.55 DM,Arial,sans-serif;color:var(--ink);background:#fff}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a,summary{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+button{border:0;background:transparent;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ff9157;outline-offset:5px}
+:focus-visible{outline-color:var(--orange)}
+::selection{background:#ffc7a2;color:#0b1015}
+.skip{position:fixed;left:2%;top:-120px;z-index:10;background:white;padding:1rem}
+.skip:focus{top:15px}
+.wrap{width:min(86.5%,1392px);margin:auto}
+.mast{background:var(--night);position:relative;isolation:isolate;min-height:clamp(745px,100svh,1050px);display:flex;flex-direction:column;color:white}
+.mast:before{content:"";position:absolute;inset:0 0 4%;background:linear-gradient(180deg,rgba(5,12,21,.65),transparent 26%,transparent 67%,var(--night) 98%),linear-gradient(90deg,rgba(4,10,18,.54),rgba(4,10,18,.2) 38%,transparent 66%),var(--traceloft-valley) 71% center/cover no-repeat;z-index:-1}
+header.wrap,.tools,.navigation,.actions,.watch,.pill,.label,.services button,footer .wrap,.sim-head,summary,.row{display:flex;align-items:center}
+header.wrap{height:clamp(90px,7.45vw,116px);justify-content:space-between;margin:0 auto;position:relative;z-index:4}
+.logo{display:block}.logo img{display:block;height:auto;width:clamp(146px,11.35vw,184px)}
+.navigation{gap:clamp(24px,3vw,50px);font-size:1rem}
+.navigation a,.watch,footer a{transition:color .2s}
+.navigation a:hover,.watch:hover,footer a:hover{color:#ff9b68}
+.pill{padding:0 1.75rem;min-height:55px;justify-content:center;font-weight:700;letter-spacing:-.025em;line-height:1.25;border-radius:50px;transition:background .2s,transform .2s}
+.pill:hover{transform:translateY(-2px)}.primary{background:var(--orange);color:#101012}.primary:hover{background:#ff824d}
+.light{min-height:45px;background:white;color:#0c1420;padding:0 1.45rem;font-size:.96rem}.light:hover{background:#e7eff5}
+.burger{display:none}
+.hero.wrap{flex:1;display:flex;align-items:center;padding:4.9vw 0 6.3vw;margin:0 auto}
+h1,h2,h3{font-family:Manrope,Arial,sans-serif;font-weight:400}
+h1{font-size:clamp(4.8rem,6.95vw,7.65rem);line-height:1.045;letter-spacing:-.052em;word-spacing:.03em;margin:1.6rem 0 1.65rem}
+.label{font: .81rem/1.4 Mono,monospace;letter-spacing:.115em;text-transform:uppercase;gap:14px}
+.label:before{content:"";display:block;width:34px;height:2px;background:var(--orange)}
+.copy p,.end p{font-size:clamp(1.14rem,1.4vw,1.38rem);line-height:1.52;letter-spacing:-.01em;max-width:26em;color:#e0e4ea;text-wrap:pretty}
+.actions{gap:2rem;margin-top:2.3rem;flex-wrap:wrap}
+.watch{gap:11px;font-weight:700;letter-spacing:-.02em;min-height:48px}
+.services.wrap{display:grid;grid-template-columns:.91fr 1.03fr 1.12fr;margin:0 auto;border-top:1px solid #ffffff38;padding:clamp(28px,2.85vw,52px) 0;scroll-margin-top:10vh}
+.services button{gap:clamp(12px,1.4vw,24px);text-align:left;font-size:clamp(1.16rem,1.62vw,1.72rem);letter-spacing:-.035em;line-height:1.18;transition:color .25s}
+.services button+button{border-left:1px solid #ffffff2e;padding-left:clamp(22px,3vw,49px)}
+.services button:not(:last-child){padding-right:clamp(22px,3vw,49px)}
+.wire{stroke:#ff7637;stroke-width:1.35;stroke-linejoin:round;fill:none;flex:none;width:clamp(42px,4.15vw,72px);transition:transform .4s}
+i{position:relative;width:18px;aspect-ratio:1;flex:none;margin-left:auto;display:block;transition:transform .28s}
+i:before,i:after{position:absolute;content:"";height:1.5px;width:100%;top:calc(50% - .75px);left:0;background:currentColor}
+i:after{transform:rotate(90deg)}
+.services i{color:#d9dfe7}.services button:hover{color:#ff9565}.services button:hover i{transform:rotate(90deg)}.services button:hover .wire{transform:translateY(-3px)}
+.block{padding:clamp(80px,8.6vw,145px) 0}
+h2{font-size:clamp(2.6rem,4.3vw,5rem);line-height:1.105;letter-spacing:-.045em;word-spacing:.025em;margin:1.35rem 0 1.6rem;text-wrap:balance}
+.workbench,.split{display:grid;grid-template-columns:.84fr 1.16fr;gap:8.5%;align-items:start}
+.workbench{margin-top:3.3rem;grid-template-columns:.75fr 1.25fr;align-items:center}
+.cases button{padding:1.6rem 0 1.6rem 1.7rem;border-left:3px solid #e3e8ee;display:block;text-align:left;color:var(--dim);width:100%}
+.cases button[aria-pressed=true]{border-color:var(--orange);color:var(--ink)}
+.cases button:hover span{color:#bd410c}
+.cases span,h3{font-size:clamp(1.45rem,1.9vw,2rem);line-height:1.26;letter-spacing:-.04em}
+.cases small,.split p,dialog p,dialog li{font-size:1.08rem;line-height:1.6;color:var(--dim);display:block;margin-top:.6rem}
+.sim{border-radius:20px;padding:clamp(24px,3.3vw,57px);background:#101c2a;color:white;min-width:0;box-shadow:0 20px 50px -25px #00152d55}
+.sim-head{justify-content:space-between;gap:1rem;font-weight:700;letter-spacing:-.025em;font-size:1.2rem}
+.sample,.note{font-size:.87rem;font-weight:400;line-height:1.5;letter-spacing:normal}
+.sample{color:#bdcad8}
+.note{margin:1.55rem 0 0;color:var(--dim)}
+.sim .note{color:#acbdce}
+#canvas{min-height:284px}label{display:block;font-size:.98rem;margin-top:1.3rem}
+select,textarea,input{display:block;width:100%;border:1px solid #c9d2db;padding:.8rem 1rem;border-radius:10px;background:white;margin-top:.45rem;color:#101822;font-size:1rem}
+select{appearance:none;padding-right:2.4rem;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M4 7l5 5 5-5' fill='none' stroke='%23101822' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right .9rem center;text-overflow:ellipsis}
+textarea{resize:vertical}
+.row{gap:.7rem;justify-content:space-between}
+.row input{min-width:0;margin:0}
+.input-row{margin-top:.45rem}
+.sim .pill{min-height:47px;padding:0 1.15rem}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
+.chips button{font-size:.9rem;padding:.35rem .7rem;border-radius:10px;background:#26374a}.chips button:hover{background:#425467}
+.output{margin-top:1.3rem;padding-top:1.15rem;border-top:1px solid #ffffff38;color:#dde6f0}
+.output strong{color:#ff9763;font-weight:400}
+.output p{margin-top:.65rem}
+.output .row{margin-bottom:.6rem}
+.output button{margin-top:1rem}.output small{display:block;font-size:.94rem;color:#c4d1df}
+.process{background:var(--paper)}
+.split{grid-template-columns:.91fr 1.09fr}
+.split>div:first-child p{max-width:36ch}
+.stages{padding-left:1rem}
+article{border-left:1px solid #c7d0d9;padding-left:2.1rem;padding-bottom:2.4rem;position:relative}
+article:before{content:"";position:absolute;top:.6rem;left:-7px;width:13px;height:13px;background:var(--orange);transform:skew(-25deg)}
+article:last-child{padding-bottom:0;border-color:transparent}
+details{border-bottom:1px solid var(--line)}
+summary{justify-content:space-between;gap:20px;list-style:none;font-size:clamp(1.15rem,1.5vw,1.55rem);line-height:1.4;letter-spacing:-.027em;padding:1.6rem 0}
+summary::-webkit-details-marker{display:none}
+summary:hover i,details[open] i{color:#d34405}details[open] i,.close i{transform:rotate(45deg)}
+.questions p{margin:0 0 1.7rem}
+.end,footer{background:var(--night);color:white}
+.end{background:linear-gradient(90deg,#070e18f5,#070e18a8 45%,#070e180d),linear-gradient(0deg,var(--night),transparent 40%),var(--traceloft-valley) center 58%/cover}
+.end h2{max-width:16ch}.end p{max-width:27em}.end .pill,dialog form>.pill{margin-top:1.6rem}
+footer .wrap{border-top:1px solid #ffffff30;padding:2.4rem 0;gap:2rem}footer span{margin-right:auto;font-size:.92rem;color:#bdc5ce}
+dialog{border:0;padding:clamp(26px,4vw,56px);border-radius:22px;color:var(--ink);width:min(92%,590px);max-height:92dvh;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+dialog::backdrop{background:#030b17b8;backdrop-filter:blur(6px)}
+.close{position:absolute;right:19px;top:19px;background:#eef2f5;border-radius:50%;padding:12px}
+.close:hover{background:#dce6ec}
+dialog h2{font-size:clamp(2rem,3.5vw,3.2rem)}
+dialog ul{padding:0;margin-top:1.35rem}
+dialog li{position:relative;padding-left:1.3rem;color:#101822}
+dialog li:before{content:"";position:absolute;width:9px;height:9px;top:.55em;background:var(--orange);left:0;transform:skew(-25deg)}
+.text-button{font-weight:700;text-decoration:underline;text-underline-offset:5px}
+em{color:var(--dim);font-size:.87rem;font-style:normal;float:right}
+pre{font:1rem/1.6 DM,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:43vh;overflow:auto;background:var(--paper);padding:1.2rem;border-radius:12px}
+@media(max-width:1100px){
+.wrap{width:90%}.services button+button{padding-left:18px}.services button:not(:last-child){padding-right:18px}.services button{font-size:1.13rem}
+.services.wrap{grid-template-columns:.81fr 1fr 1.12fr}.services i{width:15px}
+.split,.workbench{gap:5%}.mast:before{background-position:67% center}.copy p{max-width:24em}
+}
+@media(max-width:900px){
+.navigation{gap:18px;font-size:.96rem}.mast{min-height:730px}.services button{font-size:1rem;gap:10px}
+.services i{display:none}.services button+button{justify-content:center}.services button:last-child{justify-content:flex-end}
+h1{font-size:4.4rem}.workbench,.split{grid-template-columns:1fr;gap:2.2rem}
+.cases button{padding:1rem 1.25rem}.cases button[aria-pressed=false] small{display:none}
+.split>div:first-child p{max-width:55ch}.split h2 br{display:none}.split h2 br:after{content:" "}.split h2{margin-bottom:1rem}
+}
+@media(max-width:740px){
+.wrap{width:88.5%}.mast{min-height:auto}.hero.wrap{min-height:clamp(590px,80svh,780px);align-items:flex-start;padding:clamp(64px,9svh,110px) 0 190px}
+header.wrap{height:77px}.logo img{width:133px}.light{min-height:39px;padding:0 1rem;font-size:.85rem}.tools{gap:16px}
+.burger{display:grid;gap:6px;place-content:center;width:28px;min-height:42px}
+.burger span{width:24px;height:2px;background:white;transition:transform .2s}.burger[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}.burger[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.navigation{display:none;position:absolute;top:calc(100% - 2px);left:0;right:0;background:#101b28;border-radius:16px;padding:10px 24px;box-shadow:0 16px 35px #0003}
+.navigation.open{display:block}.navigation a{display:block;padding:14px 0;font-size:1.15rem}.navigation a+a{border-top:1px solid #ffffff24}
+.mast:before{bottom:233px;background:linear-gradient(180deg,#080f18 0%,#091321 31%,#091321da 41%,#09132110 70%,transparent 88%,var(--night) 100%),linear-gradient(90deg,#060e1be6,transparent 95%),var(--traceloft-valley) 81% bottom / auto 69% no-repeat}
+h1{font-size:clamp(2.65rem,11.85vw,4.6rem);margin:1.2rem 0 1.4rem;line-height:1.08}
+.label{font-size:.75rem;gap:10px}.label:before{width:27px}
+.copy p,.end p{font-size:1.08rem;max-width:23em;color:#ecf0f6}
+.actions{gap:1.4rem;margin-top:1.85rem}.pill:not(.light){min-height:50px;padding:0 1.25rem}.watch{gap:8px}
+.services.wrap{display:block;padding:0 0 10px}.services button,.services button+button,.services button:last-child,.services button:not(:last-child){width:100%;justify-content:flex-start;gap:18px;padding:0;height:80px;font-size:1.18rem;border-left:0}
+.services button+button{border-top:1px solid #ffffff24}.services i{display:block}
+.block{padding:4.2rem 0}h2{font-size:2.45rem}.workbench{margin-top:1.8rem}
+.cases button{padding:.85rem 1.1rem}.cases small,.split p,dialog p,dialog li{font-size:1rem}.sim{padding:1.4rem}.sim-head{font-size:1.07rem}
+.sim .input-row{flex-wrap:wrap}.input-row input{flex:1 1 160px}.sim .pill{padding:0 .9rem;min-height:44px}
+.sample{font-size:.8rem}.end{background-position:68% center}
+footer .wrap{gap:1rem;flex-wrap:wrap;justify-content:space-between}footer span{order:3;width:100%}.close{top:13px;right:13px}
+}
+@media(max-width:400px){.tools{gap:11px}.light{padding:0 .8rem}.logo img{width:117px}.actions{gap:1rem;font-size:.93rem}.pill:not(.light){padding:0 1.05rem}.copy p{font-size:1rem}.hero.wrap{padding-top:54px}.wire{width:39px}}
+@media(max-width:355px){.actions{gap:12px;font-size:.87rem}.pill:not(.light){padding:0 .85rem}.logo img{width:105px}.light{font-size:.8rem}.sim-head{flex-wrap:wrap;gap:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+#brief [hidden]{display:none!important}
+#brief{max-height:92vh;max-height:92dvh;overflow-y:auto}
+#brief-title{outline:none}
+#main:focus{outline:none}
+#brief .required{color:var(--dim);font-size:.88rem}
+#task-error:not(:empty){color:#a12c10;margin-top:.5rem;font-size:.95rem}
+#task[aria-invalid=true]{outline:2px solid #bb3c17;outline-offset:-1px}
+#ready .actions{gap:1.3rem;margin-top:1.2rem}
+#ready .text-button{min-height:44px}
+#copied:empty{display:none}
+@media(max-width:600px){
+  #brief{padding:22px 20px}
+  #brief-title{margin:.95rem 0 1.1rem;font-size:1.9rem}
+  #brief label,#brief .note{margin-top:.95rem}
+  #brief input,#brief textarea,#brief select{padding-block:.65rem}
+  #brief #create-brief{margin-top:1rem;width:100%}
+  #ready pre{padding:.9rem;max-height:46vh;max-height:46dvh}
+  #ready .actions{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1rem}
+  #ready #download{grid-column:1/-1}
+}
+
+:root{--traceloft-valley:url("/assets/valley.webp")}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mast" id="top">
+<header class="wrap">
+<a class="logo" href="#top"><img src="/assets/logo.svg" alt="Traceloft" width="274" height="64"></a>
+<nav class="navigation" id="menu" aria-label="Main">
+<a href="#services">Services</a><a href="#demos">Demos</a><a href="#process">Our process</a><a href="#faq">FAQ</a>
+</nav>
+<div class="tools"><button class="pill light" data-start aria-haspopup="dialog">Start a project</button>
+<button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Toggle menu"><span></span><span></span></button></div>
+</header>
+<section class="hero wrap" id="main" tabindex="-1" aria-labelledby="hero-title">
+<div class="copy">
+<div class="label">AI engineering studio</div>
+<h1 id="hero-title">AI built around<br>your business.</h1>
+<p>We build custom AI agents, intelligent search, and workflow automation that fit the tools your team already uses.</p>
+<div class="actions"><button class="pill primary" data-start aria-haspopup="dialog">Start a project</button><a href="#demos" class="watch"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 7.6v8.8l6.6-4.4Z" fill="currentColor"/></svg>Try the demos</a></div>
+</div>
+</section>
+<section class="services wrap" id="services" aria-label="Services">
+<button data-service="0" aria-haspopup="dialog"><svg class="wire" viewBox="0 0 60 60" aria-hidden="true" id="agent"></svg><span>AI agents</span><i></i></button>
+<button data-service="1" aria-haspopup="dialog"><svg class="wire" viewBox="0 0 60 60" aria-hidden="true" id="search"></svg><span>Intelligent search</span><i></i></button>
+<button data-service="2" aria-haspopup="dialog"><svg class="wire" viewBox="0 0 60 60" aria-hidden="true" id="flow"></svg><span>Workflow automation</span><i></i></button>
+</section>
+</div>
+<main>
+<section class="examples block wrap" id="demos">
+<div class="label">Interactive demos</div>
+<h2>See a workflow in action.</h2>
+<div class="workbench">
+<div class="cases" role="group" aria-label="Choose a demo">
+<button data-case="0" aria-pressed="true"><span>Handle a return</span><small>A support agent checks the order, applies your return policy and drafts a reply for review.</small></button>
+<button data-case="1" aria-pressed="false"><span>Search a catalog</span><small>Shoppers describe what they need in their own words. Search matches product features and price limits.</small></button>
+<button data-case="2" aria-pressed="false"><span>Check an invoice</span><small>Compare a supplier invoice with a purchase order, then route mismatches to the right person.</small></button>
+</div>
+<div class="sim">
+<div class="sim-head"><span id="sim-name"></span><span class="sample">Sample data</span></div>
+<div id="canvas"></div>
+<p class="note">These examples use local rules and sample records. No data leaves this page.</p>
+</div>
+</div>
+</section>
+<section id="process" class="process">
+<div class="wrap block split">
+<div><div class="label">Our process</div><h2>From one task <br>to a working system.</h2><p>We start with the people who do the work. Together we choose a task, agree on what success looks like and decide where a human needs to stay involved.</p></div>
+<div class="stages">
+<article><h3>Map the workflow</h3><p>Walk us through a recent example. We identify the inputs, exceptions and handoffs, then measure how long the task takes today.</p></article>
+<article><h3>Test a pilot</h3><p>We build a narrow prototype and test it against examples you approve. You can inspect incorrect answers, costs and time saved before expanding the scope.</p></article>
+<article><h3>Connect your systems</h3><p>We integrate the pilot with your software, apply existing access rules and add approval steps for actions that carry risk.</p></article>
+<article><h3>Launch and improve</h3><p>Your team gets documentation, training and a way to report mistakes. We track quality and running costs as usage grows.</p></article>
+</div></div>
+</section>
+<section id="faq" class="block wrap split">
+<div><div class="label">FAQ</div><h2>Before we start.</h2></div>
+<div class="questions">
+<details><summary>What makes a good first project?<i></i></summary><p>Pick a recurring task with a clear outcome and enough examples to test. A support team might start with drafting replies for one type of return and measure how often staff need to rewrite them.</p></details>
+<details><summary>Can you work with our current software?<i></i></summary><p>We review the APIs, exports and permissions available in your CRM, catalog or internal tools. If a system has limited access, we can start with a read-only export to test the idea.</p></details>
+<details><summary>Who controls what the AI can do?<i></i></summary><p>Your team sets the rules. An agent can read an order and draft a response while a person retains authority to issue refunds. We define permissions, logging and escalation paths before launch.</p></details>
+<details><summary>Where does our data go?<i></i></summary><p>We map which fields each step needs and agree on deployment, model providers and retention with your team. For sensitive workflows we can assess private hosting or use redacted records in the pilot.</p></details>
+<details><summary>How do you estimate cost and timeline?<i></i></summary><p>We scope the pilot around one business outcome, the systems involved and the tests it needs to pass. We estimate engineering work and recurring model or hosting costs separately so you can assess both.</p></details>
+</div></section>
+<section class="end"><div class="wrap block"><div class="label">Start a project</div><h2>What slows your team down?</h2><p>Describe a task and the tools involved. Turn it into a short project brief you can share with your team.</p><button class="pill primary" data-start aria-haspopup="dialog">Build a project brief</button></div></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#top"><img src="/assets/logo.svg" alt="Traceloft home" width="274" height="64" loading="lazy" decoding="async"></a><span>© 2026 Traceloft</span><a href="#top">Back to top</a></div></footer>
+<dialog id="detail" aria-labelledby="detail-title">
+<button class="close" aria-label="Close"><i></i></button>
+<div class="label">Services</div><h2 id="detail-title"></h2><p id="detail-copy"></p><ul id="points"></ul><div class="actions"><button class="pill primary" id="open-demo">Try this demo</button><button class="text-button" id="service-brief">Start a project</button></div>
+</dialog>
+<dialog id="brief" aria-labelledby="brief-title">
+<button class="close" aria-label="Close"><i></i></button>
+<div class="label">Start a project</div><h2 id="brief-title" tabindex="-1">Your project brief</h2>
+<form id="brief-form" novalidate>
+<label>Area of interest<select id="interest"><option>AI agents</option><option>Intelligent search</option><option>Workflow automation</option><option selected>Help me decide</option></select></label>
+<label for="task">What task would you like to improve? <span class="required">(required)</span></label>
+<textarea required id="task" aria-describedby="task-error" rows="3" maxlength="1500" placeholder="Our support team checks three systems for every return."></textarea>
+<div role="alert" id="task-error"></div>
+<label>Tools and data sources <em>Optional</em><input id="systems" maxlength="300" placeholder="Shopify, Zendesk, internal policies"></label>
+<label>How would you measure success? <em>Optional</em><input id="metric" maxlength="300" placeholder="Time per ticket, accuracy, fewer manual steps"></label>
+<p class="note">Your brief stays in this tab. You can copy or download it. Nothing will be sent.</p>
+<button type="button" id="create-brief" class="pill primary">Create brief</button>
+</form>
+<div id="ready" hidden><pre tabindex="0" aria-label="Completed project brief"></pre><div class="actions"><a class="pill primary" id="download" download="Traceloft-brief.txt">Download .txt</a><button class="text-button" id="copy-brief">Copy brief</button><button class="text-button" id="edit">Edit</button></div><p role="status" id="copied"></p></div>
+</dialog>
+<script src="/assets/app.js" defer></script>
+<!-- Bundled fonts: DM Sans, DM Mono, Manrope. SIL Open Font License 1.1, see /assets/fonts/OFL.txt -->
+
+</body></html>
