@@ -94,7 +94,7 @@ function matchHomes(value){
   if(want.size)asked.push('from '+want.size+' m²');
   if(want.area)asked.push(want.area);else if(want.city)asked.push(want.city);
   want.features.forEach(k=>asked.push(homeFeatures[k][1]));
-  if(want.transit)asked.push('near the U-Bahn');
+  if(want.transit)asked.push('near the <span class="nw">U-Bahn</span>');
   if(want.price)asked.push('up to '+euro(want.price));
   const found=asked.length?homes.filter(([,area,city,rooms,size,price,walk,tags])=>
     (!want.rooms||(want.atLeast?rooms>=want.rooms:rooms===want.rooms)) && (!want.size||size>=want.size) &&
@@ -116,7 +116,7 @@ function searchDemo(){
       if(want.size)why.push(size+' m²');
       if(want.area||want.city)why.push(area+', '+city);
       want.features.forEach(k=>why.push(homeFeatures[k][1]));
-      if(want.transit)why.push('U-Bahn '+walk+' min on foot');
+      if(want.transit)why.push('<span class="nw">U-Bahn '+walk+' min</span> on foot');
       if(want.price)why.push(price<want.price?euro(want.price-price)+' under budget':'within budget');
       return '<div class="row"><div>'+name+'<small>'+area+', '+city+' · '+roomText(rooms)+' · '+size+' m² · <span class="nw">U-Bahn '+walk+' min</span></small><small class="why">Matches: '+why.join(', ')+'</small></div><strong>'+euro(price)+'<small>per month</small></strong></div>';
     }).join('');
