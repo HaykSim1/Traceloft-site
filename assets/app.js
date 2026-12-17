@@ -53,32 +53,73 @@ function agentDemo(){
   }
   $('#order').onchange=show;show();
 }
-const items=[
-  ['Cove 14',1190,14,15,1.25,'work business office lightweight travel slim portable laptop notebook long battery'],
-  ['Summit Pro 16',1890,16,9,2.2,'creative video editing graphics gaming performance laptop notebook'],
-  ['Trail 13',890,13,12,1.18,'travel compact slim lightweight portable laptop notebook office long battery'],
-  ['Mesa 15',1380,15,8,2.05,'gaming graphics laptop notebook performance'],
-  ['Field 14',730,14,8,1.58,'office student business budget laptop notebook work']
+const homes=[
+  ['Bright flat by the canal','Kreuzberg','Berlin',2,55,1250,6,['balcony','pets']],
+  ['Altbau near Mauerpark','Prenzlauer Berg','Berlin',2,62,1390,4,['balcony']],
+  ['Studio by the station','Friedrichshain','Berlin',1,34,890,2,['furnished','elevator']],
+  ['Family home with garden','Pankow','Berlin',4,105,2150,14,['garden','parking','pets']],
+  ['Furnished one-room','Maxvorstadt','Munich',1,38,1150,3,['furnished']],
+  ['Quiet two-room in Schwabing','Schwabing','Munich',2,58,1680,5,['balcony','elevator']],
+  ['Three rooms with terrace','Sendling','Munich',3,82,2290,8,['balcony','elevator','parking']],
+  ['Two rooms in Eimsbüttel','Eimsbüttel','Hamburg',2,52,1190,9,['pets']],
+  ['Harbour view loft','HafenCity','Hamburg',2,70,1790,7,['balcony','elevator','parking']],
+  ['Garden flat in Ottensen','Ottensen','Hamburg',3,76,1640,12,['garden','pets']]
 ];
-function matchCatalog(value){
-  const q=value.trim().toLowerCase().replace(/(\d),(?=\d{3})/g,'$1');
-  const cap=q.match(/(under|below|less than|up to|max(?:imum)?|budget(?: of)?|within|<=?)\s*\$?\s*(\d+)/);
-  const price=cap?Number(cap[2]):Number(q.match(/\$(\d+)/)?.[1]||Infinity);
-  const hours=Number(q.match(/(\d+)\+?\s*(?:h|hour)/)?.[1]||0);
-  const inches=Number(q.match(/(\d+)[ -]?(?:inch|")/)?.[1]||0);
-  const words=q.replace(/light[ -]?weight|\blight\b/g,'lightweight').replace(/travell?ing|flights?|commute/g,'travel').replace(/games?|gamer/g,'gaming').replace(/college|university/g,'student').replace(/laptops|notebooks/g,'laptop').match(/[a-z]+/g)||[];
-  const terms=[...new Set(words.filter(w=>items.some(([name,,,,,tags])=>(name.toLowerCase()+' '+tags).split(' ').includes(w))))];
-  if(!terms.length && !hours && !inches && price===Infinity)return [];
-  return items.filter(([name,cost,size,life,,tags])=>{
-    const tagsList=(name.toLowerCase()+' '+tags).split(' ');
-    return (cap&&['under','below','less than','<'].includes(cap[1])?cost<price:cost<=price) && life>=hours && (!inches||size===inches) && terms.every(w=>tagsList.includes(w));
-  }).sort((a,b)=>a[1]-b[1]);
+const homeFeatures={balcony:[/balcon|terrace|loggia|balkon/,'balcony'],pets:[/\bpets?\b|\bdogs?\b|\bcats?\b|pet[ -]friendly/,'pets allowed'],furnished:[/furnished|möbliert/,'furnished'],elevator:[/elevator|\blift\b/,'elevator'],parking:[/parking|garage/,'parking'],garden:[/garden|\byard\b/,'garden']};
+const euro=n=>'€'+n.toLocaleString('en-US');
+const roomText=n=>n===1?'1 room':n+' rooms';
+function parseHome(value){
+  const numbers={one:1,two:2,three:3,four:4,five:5};
+  const q=value.toLowerCase().replace(/(\d)[,.](?=\d{3}\b)/g,'$1').replace(/\b(one|two|three|four|five)\b/g,w=>numbers[w]);
+  const want={};
+  const rooms=q.match(/(at least|min(?:imum)?|from)?\s*(\d)\s*(\+)?\s*-?\s*(?:rooms?|bedrooms?|zimmer|zi\b)/);
+  if(rooms){want.rooms=Number(rooms[2]);want.atLeast=Boolean(rooms[1]||rooms[3])}
+  else if(/studio|single room/.test(q)){want.rooms=1}
+  const cap=q.match(/(?:under|below|less than|up to|max(?:imum)?|budget(?: of)?|within|no more than|<=?)\s*(?:€|eur(?:os?)?)?\s*(\d{3,5})/)||q.match(/€\s*(\d{3,5})|(\d{3,5})\s*(?:€|eur)/);
+  if(cap)want.price=Number(cap[1]||cap[2]);
+  const size=q.match(/(\d{2,3})\s*\+?\s*(?:m2|m²|sqm|sq m|square met)/);
+  if(size)want.size=Number(size[1]);
+  const city=q.match(/berlin|munich|münchen|muenchen|hamburg/);
+  if(city)want.city={'münchen':'Munich',muenchen:'Munich'}[city[0]]||city[0][0].toUpperCase()+city[0].slice(1);
+  const area=homes.map(h=>h[1]).find(a=>q.includes(a.toLowerCase()));
+  if(area)want.area=area;
+  if(/metro|u-?bahn|s-?bahn|subway|underground|tube|station|public transport|transit/.test(q))want.transit=true;
+  want.features=Object.keys(homeFeatures).filter(k=>homeFeatures[k][0].test(q));
+  return want;
+}
+function matchHomes(value){
+  const want=parseHome(value);
+  const asked=[];
+  if(want.rooms)asked.push((want.atLeast?'at least ':'')+roomText(want.rooms));
+  if(want.size)asked.push('from '+want.size+' m²');
+  if(want.area)asked.push(want.area);else if(want.city)asked.push(want.city);
+  want.features.forEach(k=>asked.push(homeFeatures[k][1]));
+  if(want.transit)asked.push('near the U-Bahn');
+  if(want.price)asked.push('up to '+euro(want.price));
+  const found=asked.length?homes.filter(([,area,city,rooms,size,price,walk,tags])=>
+    (!want.rooms||(want.atLeast?rooms>=want.rooms:rooms===want.rooms)) && (!want.size||size>=want.size) &&
+    (!want.city||city===want.city) && (!want.area||area===want.area) && (!want.price||price<=want.price) &&
+    (!want.transit||walk<=10) && want.features.every(k=>tags.includes(k))
+  ).sort((a,b)=>a[5]-b[5]):[];
+  return {asked,found,want};
 }
 function searchDemo(){
-  canvas.innerHTML='<form id="query"><label for="words">Search five sample laptops</label><div class="row input-row"><input type="search" id="words" required value="Travel laptop under $1,200" maxlength="140"><button class="pill primary">Search</button></div></form><div class="chips"><button>Gaming under $1500</button><button>14 inch, 12h battery</button><button>Travel under $1200</button></div><div class="output" aria-live="polite"></div>';
+  canvas.innerHTML='<form id="query"><label for="words">Describe a home. We search ten sample rentals in Berlin, Munich and Hamburg.</label><div class="row input-row"><input type="search" id="words" required value="2 rooms in Berlin with a balcony, near the U-Bahn, up to €1,400" maxlength="160"><button class="pill primary">Search</button></div></form><div class="chips"><button>Furnished studio in Munich</button><button>3 rooms with a garden, pets allowed</button><button>Hamburg flat under €1,500</button></div><div class="output" aria-live="polite"></div>';
   function show(){
-    const result=matchCatalog($('#words').value);
-    $('.output').innerHTML=result.length?result.map(([name,cost,size,life,weight])=>'<div class="row"><div>'+name+'<small>'+size+'″ display · '+life+'h battery · '+weight+' kg</small></div><strong>$'+cost.toLocaleString('en-US')+'</strong></div>').join(''):'No matches. Try travel, gaming, screen size, battery hours or a different budget.';
+    const {asked,found,want}=matchHomes($('#words').value);
+    if(!asked.length){$('.output').textContent='No matches. Try rooms, a budget, a city, or features like a balcony, pets or the U-Bahn.';return}
+    const head='<p class="understood">Understood: '+asked.join(' · ')+'</p>';
+    if(!found.length){$('.output').innerHTML=head+'<p>No sample listing matches all of these. Try a higher budget or fewer features.</p>';return}
+    $('.output').innerHTML=head+'<strong>'+found.length+' of '+homes.length+' listings match</strong>'+found.map(([name,area,city,rooms,size,price,walk])=>{
+      const why=[];
+      if(want.rooms)why.push(roomText(rooms));
+      if(want.size)why.push(size+' m²');
+      if(want.area||want.city)why.push(area+', '+city);
+      want.features.forEach(k=>why.push(homeFeatures[k][1]));
+      if(want.transit)why.push('U-Bahn '+walk+' min on foot');
+      if(want.price)why.push(price<want.price?euro(want.price-price)+' under budget':'within budget');
+      return '<div class="row"><div>'+name+'<small>'+area+', '+city+' · '+roomText(rooms)+' · '+size+' m² · U-Bahn '+walk+' min</small><small class="why">Matches: '+why.join(', ')+'</small></div><strong>'+euro(price)+'<small>per month</small></strong></div>';
+    }).join('');
   }
   $('#query').onsubmit=e=>{e.preventDefault();show()};
   $$('.chips button').forEach(b=>b.onclick=()=>{$('#words').value=b.textContent;show()});

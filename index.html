@@ -104,7 +104,7 @@ textarea{resize:vertical}
 .output{margin-top:1.3rem;padding-top:1.15rem;border-top:1px solid #ffffff38;color:#dde6f0}
 .output strong{color:#ff9763;font-weight:400}
 .output p{margin-top:.65rem}
-.output .row{margin-bottom:.6rem}
+.output .row{margin-bottom:.6rem}.output .row>strong{text-align:right;white-space:nowrap}.output .why{color:#9fd3b4}.output .understood{margin:0 0 .6rem;color:#c4d1df;font-size:.94rem}
 .output button{margin-top:1rem}.output small{display:block;font-size:.94rem;color:#c4d1df}
 .process{background:var(--paper)}
 .split{grid-template-columns:.91fr 1.09fr}
@@ -225,7 +225,7 @@ footer .wrap{gap:1rem;flex-wrap:wrap;justify-content:space-between}footer span{o
 <div class="workbench">
 <div class="cases" role="group" aria-label="Choose a demo">
 <button data-case="0" aria-pressed="true"><span>Handle a return</span><small>A support agent checks the order, applies your return policy and drafts a reply for review.</small></button>
-<button data-case="1" aria-pressed="false"><span>Search a catalog</span><small>Shoppers describe what they need in their own words. Search matches product features and price limits.</small></button>
+<button data-case="1" aria-pressed="false"><span>Find an apartment</span><small>Renters describe the home they want in their own words. Search matches rooms, budget, location and features, and shows why each listing fits.</small></button>
 <button data-case="2" aria-pressed="false"><span>Check an invoice</span><small>Compare a supplier invoice with a purchase order, then route mismatches to the right person.</small></button>
 </div>
 <div class="sim">
@@ -276,7 +276,7 @@ footer .wrap{gap:1rem;flex-wrap:wrap;justify-content:space-between}footer span{o
 </form>
 <div id="ready" hidden><pre tabindex="0" aria-label="Completed project brief"></pre><div class="actions"><a class="pill primary" id="download" download="Traceloft-brief.txt">Download .txt</a><button class="text-button" id="copy-brief">Copy brief</button><button class="text-button" id="edit">Edit</button></div><p role="status" id="copied"></p></div>
 </dialog>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=3" defer></script>
 <!-- Bundled fonts: DM Sans, DM Mono, Manrope. SIL Open Font License 1.1, see /assets/fonts/OFL.txt -->
 
 </body></html>
