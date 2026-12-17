@@ -118,7 +118,7 @@ function searchDemo(){
       want.features.forEach(k=>why.push(homeFeatures[k][1]));
       if(want.transit)why.push('U-Bahn '+walk+' min on foot');
       if(want.price)why.push(price<want.price?euro(want.price-price)+' under budget':'within budget');
-      return '<div class="row"><div>'+name+'<small>'+area+', '+city+' · '+roomText(rooms)+' · '+size+' m² · U-Bahn '+walk+' min</small><small class="why">Matches: '+why.join(', ')+'</small></div><strong>'+euro(price)+'<small>per month</small></strong></div>';
+      return '<div class="row"><div>'+name+'<small>'+area+', '+city+' · '+roomText(rooms)+' · '+size+' m² · <span class="nw">U-Bahn '+walk+' min</span></small><small class="why">Matches: '+why.join(', ')+'</small></div><strong>'+euro(price)+'<small>per month</small></strong></div>';
     }).join('');
   }
   $('#query').onsubmit=e=>{e.preventDefault();show()};
